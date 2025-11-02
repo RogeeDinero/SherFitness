@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>SherFitness</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f19e8e;
+      color: #333;
+      min-height: 100vh;
+      box-sizing: border-box;
+      padding-bottom: 220px; /* space for footer */
+      position: relative;
+    }
+    header {
+      text-align: center;
+      padding: 2rem 0 1rem;
+      background: #f19e8e;
+      position: relative;
+      z-index: 1;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2.5rem;
+      letter-spacing: 2px;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+    nav a {
+      color: #333;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: color 0.2s;
+    }
+    nav a:hover {
+      color: #fff;
+    }
+    section {
+      max-width: 460px;
+      background: #fff;
+      margin: 2rem auto;
+      padding: 2rem 2rem 1.5rem;
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(100,20,20,0.07);
+    }
+    h2 {
+      text-align: center;
+      color: #f19e8e;
+      margin-bottom: 1rem;
+    }
+    form label {
+      display: block;
+      margin: 10px 0 4px;
+      font-weight: 500;
+    }
+    form input[type="text"], form input[type="email"], form input[type="tel"], form textarea {
+      width: 100%;
+      padding: 9px;
+      margin-bottom: 13px;
+      border: 1px solid #f19e8e;
+      border-radius: 7px;
+      font-size: 1rem;
+      resize: vertical;
+    }
+    form button {
+      width: 100%;
+      padding: 12px;
+      font-size: 1rem;
+      background: #f19e8e;
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      cursor: pointer;
+      font-weight: 700;
+      margin-top: 6px;
+      transition: background 0.2s;
+    }
+    form button:hover {
+      background: #f36d4b;
+    }
+    #workouts {
+      text-align: center;
+    }
+    #workoutBtn {
+      padding: 13px 35px;
+      background: #f19e8e;
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    #workoutBtn:hover {
+      background: #f36d4b;
+    }
+    /* About Section */
+    .about-founder {
+      display: flex;
+      align-items: flex-start;
+      gap: 2rem;
+      background: #fff;
+      border-radius: 14px;
+      padding: 2rem 2rem 1.5rem;
+      max-width: 650px;
+      margin: 2rem auto;
+      box-shadow: 0 4px 12px rgba(100,20,20,0.07);
+    }
+    .about-founder-img {
+      border-radius: 22px;
+      width: 155px;
+      min-width: 155px;
+      object-fit: cover;
+      margin-right: 0.5rem;
+      border: 4px solid #f19e8e;
+    }
+    .about-founder-info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-start;
+    }
+    .founder-name {
+      font-family: 'Playfair Display', serif;
+      font-weight: 800;
+      font-size: 2rem;
+      color: #e03e3e;
+      margin-bottom: 0.3rem;
+      letter-spacing: 1px;
+    }
+    .founder-role {
+      font-size: 1.07rem;
+      font-family: 'Segoe UI', cursive, serif;
+      color: #6e6e6e;
+      font-style: italic;
+      margin-bottom: 0.3rem;
+    }
+    .founder-business {
+      font-size: 1.08rem;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: #333;
+      margin-bottom: 1rem;
+    }
+    .about-box {
+      background: rgba(80,80,80,0.23);
+      border-radius: 12px;
+      padding: 1.25rem 1rem 1.05rem;
+      font-size: 1rem;
+      color: #fff;
+      box-shadow: 0 3px 14px rgba(100,20,20,0.13);
+      margin-bottom: 0.5rem;
+      margin-right: 0.5rem;
+    }
+    .about-box p {
+      margin: 0.6em 0;
+      word-break: break-word;
+    }
+    /* Services Section */
+    .services-section {
+      max-width: 940px;
+      margin: 3rem auto;
+      padding: 1rem 2rem 2rem;
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(100,20,20,0.07);
+    }
+    .services-section h2 {
+      color: #f19e8e;
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+    .services-container {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .service-card {
+      background: #fff;
+      border: 2px solid #f19e8e;
+      border-radius: 14px;
+      padding: 1.5rem;
+      width: 280px;
+      box-shadow: 0 4px 8px rgba(100,20,20,0.05);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 320px;
+    }
+    .service-title {
+      color: #e03e3e;
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: 1px;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+    .service-description {
+      color: #666666;
+      font-size: 0.9rem;
+      flex-grow: 1;
+      margin-bottom: 1.5rem;
+      text-align: center;
+      line-height: 1.4;
+    }
+    .service-btn {
+      background: #f19e8e;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 0;
+      font-weight: 700;
+      color: white;
+      cursor: pointer;
+      font-size: 1rem;
+      letter-spacing: 0.5px;
+      transition: background 0.2s;
+      width: 100%;
+    }
+    .service-btn:hover {
+      background: #f36d4b;
+    }
+    /* Testimonials Section */
+    #testimonials {
+      max-width: 940px;
+      margin: 3rem auto 5rem;
+      padding: 1rem 2rem 3rem;
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(100,20,20,0.07);
+    }
+    #testimonials h2 {
+      color: #f19e8e;
+      margin-bottom: 2rem;
+      text-align: center;
+      font-weight: 700;
+    }
+    .testimonials-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+    }
+    .testimonial-box {
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      width: 280px;
+      padding: 1.8rem 1.6rem 3.8rem;
+      position: relative;
+      box-sizing: border-box;
+      color: #333;
+      font-size: 0.95rem;
+      line-height: 1.4;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .testimonial-box p {
+      margin: 0 0 1.6rem 0;
+    }
+    .testimonial-blue-box {
+      position: absolute;
+      bottom: -30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: #2c4bff;
+      padding: 8px 20px;
+      border-radius: 12px 12px 0 0;
+      color: white;
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(44,75,255,0.35);
+      font-size: 1rem;
+      white-space: nowrap;
+    }
+
+    /* Footer Bottom Row */
+    .footer-info {
+      max-width: 960px;
+      margin: 0 auto 30px auto;
+      padding: 0 20px;
+      box-sizing: border-box;
+      color: black;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+    .footer-flex {
+      display: flex;
+      justify-content: flex-start;
+      gap: 4rem;
+      flex-wrap: wrap;
+      margin-bottom: 15px;
+    }
+    .contact-info, .hours-info {
+      max-width: 280px;
+    }
+    .contact-info .title {
+      color: #1e3dbf;
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 0.3rem;
+      letter-spacing: 1.2px;
+    }
+    .contact-info p, .contact-info a {
+      margin: 4px 0;
+      font-weight: 500;
+      font-size: 0.9rem;
+      color: black;
+      text-decoration: none;
+    }
+    .hours-info .title {
+      color: #e03e3e;
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 0.3rem;
+      letter-spacing: 1.2px;
+    }
+    .hours-info p {
+      margin: 4px 0;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .hours-info .small-text {
+      font-weight: 400;
+      font-size: 0.8rem;
+      margin-left: 6px;
+    }
+    .follow-us {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #e03e3e;
+    }
+    .follow-us a img {
+      width: 32px;
+      height: 32px;
+      cursor: pointer;
+      vertical-align: middle;
+    }
+    @media (max-width: 960px) {
+      .footer-flex {
+        justify-content: center;
+      }
+      .contact-info, .hours-info {
+        max-width: 100%;
+        text-align: center;
+      }
+      .follow-us {
+        justify-content: center;
+        font-size: 1rem;
+        gap: 10px;
+      }
+      .follow-us a img {
+        width: 28px;
+        height: 28px;
+      }
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css?family=Playfair+Display:800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<header>
+  <h1>SherFitness</h1>
+  <nav>
+    <a href="#signup">Sign Up</a>
+    <a href="#workouts">Workout Plan</a>
+    <a href="#about">About Sheryl</a>
+    <a href="#services">Our Services</a>
+  </nav>
+</header>
+
+<section id="signup">
+  <h2>Sign Up</h2>
+  <form action="https://formspree.io/f/manpyowz" method="POST" autocomplete="off">
+    <label for="name">Name</label>
+    <input type="text" id="name" name="name" required />
+    <label for="email">Your email</label>
+    <input type="email" id="email" name="email" required />
+    <label for="phone">Phone Number</label>
+    <input type="tel" id="phone" name="phone" placeholder="e.g. +1234567890" />
+    <label for="instagram">Instagram @handle</label>
+    <input type="text" id="instagram" name="instagram" placeholder="e.g. @yourhandle" />
+    <label for="message">Your message</label>
+    <textarea id="message" name="message"></textarea>
+    <button type="submit">Create Account</button>
+  </form>
+</section>
+
+<section id="workouts" class="workout-plan">
+  <h2>Workout Plan</h2>
+  <button id="workoutBtn">View Workout Plan PDF</button>
+</section>
+
+<section id="about" class="about-founder">
+  <img src="Images/Sher.jpg" alt="Founder Sheryl" class="about-founder-img" />
+  <div class="about-founder-info">
+    <div class="founder-name">Sheryl Griffith</div>
+    <div class="founder-role">Owner &amp; Personal Trainer</div>
+    <div class="founder-business">Sher Fitness, LLC</div>
+    <div class="about-box">
+      <p>SherFitness was founded by Sheryl, a 32-year-old fitness coach passionate about holistic health.</p>
+      <p>With a love for movement and helping others, Sheryl’s mission is to make fitness fun, welcoming, and accessible for everyone!</p>
+      <p>For Sheryl, fitness is not just a routine—it is a joyful expression of self-care and empowerment. She believes every person deserves a welcoming space to grow stronger, feel confident, and embrace wellness on their own terms.</p>
+      <p>Sheryl’s mission is to break down barriers, make fitness accessible to everyone, and create personalized experiences that inspire lasting positive change. She dedicates herself daily to guiding clients with compassion and customized coaching that honors their unique goals.</p>
+      <p>At SherFitness, you’ll find more than workouts; you’ll find a supportive community that champions your journey and celebrates every milestone along the way.</p>
+    </div>
+  </div>
+</section>
+
+<section id="services" class="services-section">
+  <h2>Our Services</h2>
+  <div class="services-container">
+    <div class="service-card">
+      <div class="service-title">ONE ON ONE COACHING</div>
+      <div class="service-description">
+        Experience a nurturing and unbiased setting that empowers you to attain your objectives through customized coaching and tailored guidance to meet your individual requirements.
+      </div>
+      <button class="service-btn" onclick="document.getElementById('signup').scrollIntoView({ behavior: 'smooth' })">Get Started!</button>
+    </div>
+    <div class="service-card">
+      <div class="service-title">PERSONALIZED PROGRAMMING</div>
+      <div class="service-description">
+        Get personalized programming services from experienced professionals who understand your vision.
+      </div>
+      <button class="service-btn" onclick="document.getElementById('signup').scrollIntoView({ behavior: 'smooth' })">Get Started!</button>
+    </div>
+    <div class="service-card">
+      <div class="service-title">VIRTUAL TRAINING</div>
+      <div class="service-description">
+        Allow the fitness experts to lead you through personalized workouts while adding a touch of inspiration. Receive your customized plan, Stay connected, and monitor your progress along the way!
+      </div>
+      <button class="service-btn" onclick="document.getElementById('signup').scrollIntoView({ behavior: 'smooth' })">Get Started!</button>
+    </div>
+  </div>
+</section>
+
+<section id="testimonials">
+  <h2>What our clients have to say ❤️</h2>
+  <div class="testimonials-container">
+    <div class="testimonial-box">
+      <p>I had the pleasure of working with Sheryl this winter. She is kind and understanding of your personal goals and restrictions but also pushes you enough to reach your potential! She is extremely educated and really makes sure you are doing each exercise in proper form. I highly recommend.</p>
+      <div class="testimonial-blue-box">Amanda Steege</div>
+    </div>
+    <div class="testimonial-box">
+      <p>I went to Sheryl because I had a really bad fall and broke my femur. Let me tell you that this lady knows her stuff! She did more for me in three months than any physical therapist did in 6 months of me seeing them. She is kind, patient and never judgmental. If you are considering hiring a trainer to help you heal or just gain strength give her a call. You can thank me late!</p>
+      <div class="testimonial-blue-box">Penny Freshwater</div>
+    </div>
+    <div class="testimonial-box">
+      <p>Sher is a 10/10 recommend. Her knowledge in fitness has increased my level and love for what i do. Because of how she helps me understand the why of every work out I love and appreciate her and her work! The more she explained to me in depth about how exercising not only benefits you physically, but also mentally, spiritually and emotionally.</p>
+      <div class="testimonial-blue-box">Naiara Matos</div>
+    </div>
+    <div class="testimonial-box">
+      <p>Sher is amazing! She really helped me push through learning how to be in tune with my body and learn how to appropriately workout for my body type. She is detailed in her training and will make sure that you understand the body movements and what they do for you, I would recommend her to anyone who wants to find a passion for the gym or get their body into shape!</p>
+      <div class="testimonial-blue-box">Victoria Rhodes</div>
+    </div>
+  </div>
+</section>
+
+<div class="footer-info">
+  <div class="footer-flex">
+    <div class="contact-info">
+      <div class="title">SHER FITNESS</div>
+      <p>Ocala, Florida</p>
+      <p>Phone: (352)817-8567</p>
+      <p>Email: <a href="mailto:shergriffithfitness@outlook.com" style="color:black; text-decoration:none;">shergriffithfitness@outlook.com</a></p>
+    </div>
+    <div class="hours-info">
+      <div class="title">Studio Hours</div>
+      <p><span class="small-text">Monday-Friday</span><br />7:00am-8:00pm</p>
+      <p><span class="small-text">Saturday</span><br />By appointment only</p>
+      <p><span class="small-text">Sunday</span><br />Closed</p>
+    </div>
+  </div>
+  <div class="follow-us">
+    Follow Us!
+    <a href="https://www.facebook.com/people/sherfitness/61562392972116/?mibextid=wwXIfr&rdid=Pivf0DhOb5acorVV&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F19wmozC4mV%2F%3Fmibextid%3DwwXIfr" target="_blank" rel="noopener noreferrer">
+      <img src="Images/Facebook.jpg" alt="Facebook" />
+    </a>
+    <a href="https://www.instagram.com/sherylmgriffith/?hl=en" target="_blank" rel="noopener noreferrer">
+      <img src="Images/Instagram.jpg" alt="Instagram" />
+    </a>
+  </div>
+</div>
+
+<script>
+  document.getElementById('workoutBtn').addEventListener('click', function () {
+    window.open('PDFs/SherFitnessWorkoutplan.pdf', '_blank');
+  });
+</script>
+</body>
+</html>
